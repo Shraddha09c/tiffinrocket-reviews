@@ -6,16 +6,16 @@ I compared three approaches using the 600 labelled reviews.
 
 Naive Bayes and Logistic Regression were evaluated using 5-fold cross-validation. Each fold used approximately 480 reviews for training and 120 for testing. Identical normalised texts were kept in the same fold to prevent duplicate reviews from appearing in both training and testing.
 
-| Approach | Theme accuracy | Sentiment accuracy | Cost per 1,000 reviews | Notes |
+| Approach | Theme accuracy | Sentiment accuracy | Prediction time per 1,000 reviews | Notes |
 | --- | --- | --- | --- | --- |
-| Keywords and rules | 0.818 | 0.808 | Free; runtime not separately measured | Evaluated on labelled examples used during rule development, so results are optimistic |
-| Naive Bayes (TF-IDF) | 0.812 | 0.882 | Free; runtime not separately measured | |
-| Logistic Regression (TF-IDF) | 0.868 | 0.883 | Free; 0.11 seconds to classify 1,000 reviews locally | Chosen |
+| Keywords and rules | 0.818 | 0.808 | 0.0154 seconds | Evaluated on labelled examples used during rule development, so results are optimistic |
+| Naive Bayes (TF-IDF) | 0.812 | 0.882 | 0.1266 seconds | |
+| Logistic Regression (TF-IDF) | 0.868 | 0.883 | 0.1501 seconds | Chosen |
 | AI model | Not tested | Not tested | Not measured | |
 
 **Note:** Keyword-rule accuracy was measured on all labelled examples used during rule development. Therefore, it is not directly comparable to the cross-validation results of the trained models.
 
-The Logistic Regression evaluation also reported approximately 0.52 seconds for training. Actual runtime may vary depending on the computer.
+The prediction times are the median of five runs on the same 1,000 reviews. Training both theme and sentiment models took approximately 0.13 seconds for Naive Bayes and 0.51 seconds for Logistic Regression. Actual runtime may vary depending on the computer.
 
 Features used by both trained models include individual words, word pairs and character groups of 2–5 letters to help handle spelling variations and typos.
 
@@ -31,7 +31,7 @@ No original labels were changed.
 
 I chose Logistic Regression because it achieved the highest theme accuracy (0.868), while its sentiment accuracy (0.883) was almost equal to Naive Bayes (0.882).
 
-It uses free libraries and classified 1,000 reviews in approximately 0.11 seconds on my computer, making it suitable for a workload of around 2,000 reviews per week.
+It uses free libraries and classified 1,000 reviews in approximately 0.15 seconds on my computer, making it suitable for a workload of around 2,000 reviews per week.
 
 One limitation is that it may struggle with unfamiliar wording, sarcasm and reviews containing multiple complaints.
 
