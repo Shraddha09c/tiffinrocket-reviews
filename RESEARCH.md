@@ -8,8 +8,8 @@ Naive Bayes and Logistic Regression were evaluated using 5-fold cross-validation
 
 | Approach | Theme accuracy | Sentiment accuracy | Prediction time per 1,000 reviews | Notes |
 | --- | --- | --- | --- | --- |
-| Keywords and rules | 0.818 | 0.808 | 0.0154 seconds | Evaluated on labelled examples used during rule development, so results are optimistic |
-| Naive Bayes (TF-IDF) | 0.812 | 0.882 | 0.1266 seconds | |
+| Keywords and rules | 0.818 | 0.808 | 0.0195 seconds | Evaluated on labelled examples used during rule development, so results are optimistic |
+| Naive Bayes (TF-IDF) | 0.812 | 0.882 | 0.1702 seconds | |
 | Logistic Regression (TF-IDF) | 0.868 | 0.883 | 0.1501 seconds | Chosen |
 | AI model | Not tested | Not tested | Not measured | |
 
